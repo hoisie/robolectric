@@ -22,7 +22,7 @@ import org.robolectric.util.reflector.Direct;
 import org.robolectric.util.reflector.ForType;
 
 /** Shadow for {@link android.view.SurfaceControl} */
-@Implements(value = SurfaceControl.class, isInAndroidSdk = false)
+@Implements(SurfaceControl.class)
 public class ShadowSurfaceControl {
   private static final AtomicInteger nativeObject = new AtomicInteger();
 

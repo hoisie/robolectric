@@ -91,7 +91,8 @@ public class RobolectricModel {
         : typeParameters.stream().map(Object::toString).collect(joining(",", "<", ">"));
   }
 
-  private static boolean hasShadowOf(TypeElement shadowType) {
+  /** Returns whether to generate a {@code shadowOf} method for a shadow of a public class. */
+  public static boolean hasShadowOf(TypeElement shadowType) {
     // ShadowWindowManager is a special case. It's an empty class and the shadowed class,
     // WindowManager, is an interface. ShadowWindowManager only exists to provide
     // shadowOf(WindowManager), which returns a ShadowWindowManagerImpl. This will be removed in a

@@ -28,13 +28,13 @@ import org.junit.runners.JUnit4;
 import org.robolectric.annotation.processing.RobolectricProcessor;
 
 /**
- * Tests that {@link ImplementsValidator} and {@link ClassNameValidator} take the oldest supported
+ * Tests that {@link ImplementsValidator} and {@link ClassNameValidator} take the minimum supported
  * {@code compileSdk} into account. {@link Dummy} is missing from SDK 30 here, but not from SDK 35.
  */
 @RunWith(JUnit4.class)
 public class MinCompileSdkTest {
   private static final String USE_CLASS_NAME =
-      "com.example.objects.Dummy isn't in the android.jar of the oldest supported" + " compileSdk";
+      "com.example.objects.Dummy isn't in the android.jar of the minimum supported compileSdk";
   // The SDKs in these tests don't have the shadow methods, so this keeps them from being looked up.
   private static final String IGNORED_FILTER = "@Filter(maxSdk = 1) ";
   private static final String USE_DIRECTLY = "Use com.example.objects.Dummy directly";
@@ -179,7 +179,43 @@ public class MinCompileSdkTest {
         .withErrorContaining(USE_DIRECTLY);
   }
 
+  @Test
+  public void shadowOf_missingFromCompileSdk_shouldNotCompile() {
+    compileShadowOfDummy(androidJarWithoutDummy, "", "public void helper() {}")
+        .failsToCompile()
+        .withErrorContaining(USE_CLASS_NAME + ", so it can't have a shadowOf method");
+  }
+
+  @Test
+  public void shadowOf_inCompileSdk_shouldCompile() {
+    compileShadowOfDummy(androidJarWithDummy, "", "public void helper() {}").compilesWithoutError();
+  }
+
+  @Test
+  public void notInAndroidSdk_missingFromCompileSdk_shouldCompile() {
+    compileShadowOfDummy(
+            androidJarWithoutDummy, ", isInAndroidSdk = false", "public void helper() {}")
+        .compilesWithoutError();
+  }
+
+  @Test
+  public void noPublicMethods_missingFromCompileSdk_shouldCompile() {
+    compileShadowOfDummy(androidJarWithoutDummy, "", "public static void helper() {}")
+        .compilesWithoutError();
+  }
+
+  /** Compiles a shadow of {@link Dummy} for only the SDK that has it. */
+  private CompileTester compileShadowOfDummy(
+      File androidJar, String implementsArguments, String member) {
+    return compile(androidJar, "Dummy", ", minSdk = 35" + implementsArguments, member);
+  }
+
   private CompileTester compile(File androidJar, String implementsArguments, String member) {
+    return compile(androidJar, "DummyClassName", implementsArguments, member);
+  }
+
+  private CompileTester compile(
+      File androidJar, String shadowedClass, String implementsArguments, String member) {
     ImmutableMap<String, String> options =
         ImmutableMap.of(
             "org.robolectric.annotation.processing.shadowPackage",
@@ -194,7 +230,7 @@ public class MinCompileSdkTest {
         .that(
             ImmutableList.of(
                 JavaFileObjects.forSourceLines(
-                    "com.example.ShadowDummyClassName",
+                    "com.example.Shadow" + shadowedClass,
                     "package com.example;",
                     "import com.example.objects.Dummy;",
                     "import com.example.objects.DummyClassName;",
@@ -202,8 +238,8 @@ public class MinCompileSdkTest {
                     "import org.robolectric.annotation.Filter;",
                     "import org.robolectric.annotation.Implementation;",
                     "import org.robolectric.annotation.Implements;",
-                    "@Implements(value = DummyClassName.class" + implementsArguments + ")",
-                    "public class ShadowDummyClassName {",
+                    "@Implements(value = " + shadowedClass + ".class" + implementsArguments + ")",
+                    "public class Shadow" + shadowedClass + " {",
                     "  " + member,
                     "}"),
                 SHADOW_EXTRACTOR_SOURCE))

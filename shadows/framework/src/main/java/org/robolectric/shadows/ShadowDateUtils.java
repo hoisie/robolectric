@@ -9,7 +9,7 @@ import org.robolectric.util.reflector.ForType;
 import org.robolectric.util.reflector.Static;
 
 /** Shadow for {@link DateUtils}. */
-@Implements(value = DateUtils.class, isInAndroidSdk = false)
+@Implements(DateUtils.class)
 public class ShadowDateUtils {
 
   /**

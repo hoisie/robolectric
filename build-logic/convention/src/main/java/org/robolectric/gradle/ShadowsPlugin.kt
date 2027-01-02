@@ -135,7 +135,7 @@ class ShadowsPlugin : Plugin<Project> {
 
   private companion object {
     /**
-     * Returns the android.jar of the oldest supported compileSdk, or nothing if the SDK checks are
+     * Returns the android.jar of the minimum supported compileSdk, or nothing if the SDK checks are
      * off.
      */
     private fun Project.minCompileSdkJar(sdkCheckMode: Provider<String>): Provider<RegularFile> {

@@ -141,12 +141,29 @@ public class ImplementsValidator extends Validator {
         || (maxSdk != -1 && maxSdk < MAX_SUPPORTED_ANDROID_SDK)) {
       model.addExtraShadow(shadowType, sdkClassNameFq, shadowPickerTypeElement);
     } else {
+      verifyShadowOfCompiles(shadowType, sdkClassNameFq);
       model.addShadowType(shadowType, actualType, shadowPickerTypeElement);
     }
 
     validateShadow(sdkClassNameFq, shadowType, minSdk, maxSdk, allowInDev);
 
     return null;
+  }
+
+  /**
+   * Reports a {@code shadowOf} method for a class that isn't in every supported {@code
+   * android.jar}. Calls to {@code shadowOf} may not compile in projects whose {@code android.jar}
+   * doesn't have the class.
+   */
+  private void verifyShadowOfCompiles(TypeElement shadowType, String shadowedClassName) {
+    if (RobolectricModel.hasShadowOf(shadowType) && isMissingFromMinCompileSdk(shadowedClassName)) {
+      messager.printMessage(
+          checkKind,
+          shadowedClassName
+              + " isn't in the android.jar of the minimum supported compileSdk, so it can't have a"
+              + " shadowOf method. Add isInAndroidSdk = false to @Implements",
+          shadowType);
+    }
   }
 
   private void validateShadow(
@@ -223,7 +240,7 @@ public class ImplementsValidator extends Validator {
    */
   private void verifyMemberTypesExist(
       TypeElement shadowClassElem, int classMinSdk, int classMaxSdk) {
-    if (sdkCheckMode == SdkCheckMode.OFF || !minCompileSdk.isAvailable()) {
+    if (!checksMinCompileSdk()) {
       return;
     }
     List<SdkStore.Sdk> sdks = sdkStore.sdksMatching(classMinSdk, classMaxSdk);
@@ -257,11 +274,7 @@ public class ImplementsValidator extends Validator {
       return;
     }
     String className = elements.getBinaryName(MoreTypes.asTypeElement(erasedType)).toString();
-    // The JDK has the java and javax classes, and classes that no SDK has aren't Android's.
-    if (className.startsWith("java.")
-        || className.startsWith("javax.")
-        || minCompileSdk.hasClass(className)
-        || !sdkStore.hasClass(className)) {
+    if (!isMissingFromMinCompileSdk(className)) {
       return;
     }
     Problems problems = new Problems(this.checkKind);
@@ -269,13 +282,27 @@ public class ImplementsValidator extends Validator {
       if (sdk.getClassInfo(className) == null) {
         problems.add(
             className
-                + " isn't in the android.jar of the oldest supported compileSdk, so "
+                + " isn't in the android.jar of the minimum supported compileSdk, so "
                 + solution
                 + ". It is missing",
             sdk.sdkInfo.apiLevel);
       }
     }
     problems.recount(messager, element);
+  }
+
+  private boolean checksMinCompileSdk() {
+    return sdkCheckMode != SdkCheckMode.OFF && minCompileSdk.isAvailable();
+  }
+
+  /** Returns whether this is an Android class that the {@link MinCompileSdk} doesn't have. */
+  private boolean isMissingFromMinCompileSdk(String className) {
+    // The JDK has the java and javax classes, and classes that no SDK has aren't Android's.
+    return checksMinCompileSdk()
+        && !className.startsWith("java.")
+        && !className.startsWith("javax.")
+        && !minCompileSdk.hasClass(className)
+        && sdkStore.hasClass(className);
   }
 
   private void verifySdkMethod(

@@ -1,5 +1,5 @@
 [versions]
-# The oldest compileSdk that projects using Robolectric may have
+# The minimum compileSdk that projects using Robolectric may have
 min-compile-sdk = "34"
 
 robolectric-nativeruntime-dist-compat = "1.0.20"

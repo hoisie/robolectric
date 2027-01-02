@@ -357,10 +357,7 @@ public class ShadowPixelCopy {
     return bitmap;
   }
 
-  @Implements(
-      value = PixelCopy.Request.Builder.class,
-      minSdk = UPSIDE_DOWN_CAKE,
-      isInAndroidSdk = false)
+  @Implements(value = PixelCopy.Request.Builder.class, minSdk = UPSIDE_DOWN_CAKE)
   public static class ShadowPixelCopyRequestBuilder {
 
     // TODO(brettchabot): remove once robolectric has proper support for initializing a Surface

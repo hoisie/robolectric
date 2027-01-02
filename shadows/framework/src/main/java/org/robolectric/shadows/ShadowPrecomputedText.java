@@ -6,7 +6,7 @@ import static android.os.Build.VERSION_CODES.P;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
-@Implements(className = "android.text.PrecomputedText", minSdk = P, isInAndroidSdk = false)
+@Implements(className = "android.text.PrecomputedText", minSdk = P)
 public class ShadowPrecomputedText {
 
   private static int nativeCounter = 0;

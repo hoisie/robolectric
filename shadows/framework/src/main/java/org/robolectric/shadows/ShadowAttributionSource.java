@@ -10,7 +10,7 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.RealObject;
 
 /** Shadow for {@link AttributionSource}. */
-@Implements(value = AttributionSource.class, minSdk = VERSION_CODES.S, isInAndroidSdk = false)
+@Implements(value = AttributionSource.class, minSdk = VERSION_CODES.S)
 public final class ShadowAttributionSource {
   @RealObject AttributionSource realAttributionSource;
   private static final Set<AttributionSource> trustedAttributionSources =

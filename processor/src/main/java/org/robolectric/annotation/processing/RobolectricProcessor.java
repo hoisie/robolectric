@@ -48,7 +48,7 @@ public class RobolectricProcessor extends AbstractProcessor {
       "org.robolectric.annotation.processing.disableInDevelopment";
 
   /**
-   * The {@code android.jar} of the oldest {@code compileSdk} that the shadows have to work with.
+   * The {@code android.jar} of the minimum {@code compileSdk} that the shadows have to work with.
    */
   private static final String MIN_COMPILE_SDK_JAR =
       "org.robolectric.annotation.processing.minCompileSdkJar";

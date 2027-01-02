@@ -20,7 +20,7 @@ import org.robolectric.util.reflector.ForType;
  * were dropped. Here a local route's volume is its playback stream's volume in {@link
  * AudioManager}, as on a device. Remote routes are unchanged.
  */
-@Implements(value = RouteInfo.class, isInAndroidSdk = false)
+@Implements(RouteInfo.class)
 public class ShadowMediaRouteInfo {
 
   @RealObject private RouteInfo realRouteInfo;

@@ -18,10 +18,7 @@ import org.robolectric.util.reflector.Constructor;
 import org.robolectric.util.reflector.ForType;
 
 /** Shadow for {@link MediaMetricsManager}. */
-@Implements(
-    value = MediaMetricsManager.class,
-    minSdk = Build.VERSION_CODES.S,
-    isInAndroidSdk = false)
+@Implements(value = MediaMetricsManager.class, minSdk = Build.VERSION_CODES.S)
 public class ShadowMediaMetricsManager {
 
   private static final AtomicInteger sessionIdSource = new AtomicInteger();

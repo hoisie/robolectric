@@ -8,10 +8,7 @@ import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 
 /** Shadow for {@link PathIterator} in LEGACY graphics. */
-@Implements(
-    value = PathIterator.class,
-    minSdk = UPSIDE_DOWN_CAKE,
-    isInAndroidSdk = false /* disable shadowOf generation */)
+@Implements(value = PathIterator.class, minSdk = UPSIDE_DOWN_CAKE)
 public class ShadowPathIterator {
 
   /**

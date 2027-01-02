@@ -23,11 +23,7 @@ import org.robolectric.util.reflector.Accessor;
 import org.robolectric.util.reflector.ForType;
 
 /** A shadow for {@link RcsUceAdapter}. */
-@Implements(
-    value = RcsUceAdapter.class,
-    // turn off shadowOf generation
-    isInAndroidSdk = false,
-    minSdk = R)
+@Implements(value = RcsUceAdapter.class, minSdk = R)
 public class ShadowRcsUceAdapter {
   private static final Set<Integer> subscriptionIdsWithUceSettingEnabled = new HashSet<>();
   private static final Map<Uri, RcsContactUceCapability> capabilitiesMap = new HashMap<>();

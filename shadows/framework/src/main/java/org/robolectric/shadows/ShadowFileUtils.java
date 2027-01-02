@@ -13,7 +13,7 @@ import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.util.ReflectionHelpers;
 
-@Implements(value = FileUtils.class, isInAndroidSdk = false, minSdk = P)
+@Implements(value = FileUtils.class, minSdk = P)
 public class ShadowFileUtils {
 
   @Implementation(minSdk = P, maxSdk = P)

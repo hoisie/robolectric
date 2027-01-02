@@ -17,7 +17,7 @@ import org.robolectric.util.reflector.ForType;
  * Shadow of Accessibility's InputMethod that provides a mechanism to get an accessibility input
  * connection and editor info.
  */
-@Implements(value = InputMethod.class, minSdk = TIRAMISU, isInAndroidSdk = false)
+@Implements(value = InputMethod.class, minSdk = TIRAMISU)
 public class ShadowAccessibilityInputMethod {
 
   @RealObject private InputMethod realInputMethod;

@@ -10,7 +10,7 @@ import java.util.zip.ZipEntry;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The public classes of the oldest {@code compileSdk} that projects using Robolectric may have.
+ * The public classes of the minimum {@code compileSdk} that projects using Robolectric may have.
  *
  * <p>When a test's SDK doesn't have a class, Robolectric takes it from the project's {@code
  * android.jar}. A shadow can therefore refer directly to a class that is missing from some of its
@@ -20,8 +20,8 @@ public final class MinCompileSdk {
   private final @Nullable ImmutableSet<String> classFiles;
 
   /**
-   * @param androidJar the path of the oldest supported {@code android.jar}, or null to not check
-   *     for it
+   * @param androidJar the path of the {@code android.jar} of the minimum supported compileSdk, or
+   *     null to not check for it
    */
   public MinCompileSdk(@Nullable String androidJar) {
     if (androidJar == null) {

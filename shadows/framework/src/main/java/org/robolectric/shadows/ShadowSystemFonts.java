@@ -22,10 +22,7 @@ import org.robolectric.util.reflector.Direct;
 import org.robolectric.util.reflector.ForType;
 import org.robolectric.util.reflector.Static;
 
-@Implements(
-    className = "android.graphics.fonts.SystemFonts",
-    minSdk = Build.VERSION_CODES.Q,
-    isInAndroidSdk = false)
+@Implements(className = "android.graphics.fonts.SystemFonts", minSdk = Build.VERSION_CODES.Q)
 public class ShadowSystemFonts {
 
   @Implementation(maxSdk = R)

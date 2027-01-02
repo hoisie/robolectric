@@ -28,10 +28,7 @@ import org.robolectric.util.ReflectionHelpers;
 import org.robolectric.util.ReflectionHelpers.ClassParameter;
 
 /** Provides testing APIs for {@link BiometricPrompt} */
-@Implements(
-    className = "android.hardware.biometrics.BiometricPrompt",
-    minSdk = P,
-    isInAndroidSdk = false)
+@Implements(className = "android.hardware.biometrics.BiometricPrompt", minSdk = P)
 public class ShadowBiometricPrompt {
   private static final Object lock = new Object();
 
